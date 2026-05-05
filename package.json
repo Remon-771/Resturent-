@@ -1,0 +1,22 @@
+{
+  "name": "betopia-root",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "RMS/*"
+  ],
+  "scripts": {
+    "install:all": "npm install --workspaces",
+    "install:frontend": "npm --prefix RMS/rms-fe install",
+    "install:backend": "npm --prefix RMS/rms-be install",
+    "dev": "concurrently \"npm.cmd run dev:frontend\" \"npm.cmd run dev:backend\"",
+    "dev:frontend": "npm.cmd --prefix RMS/rms-fe run dev",
+    "dev:backend": "npm.cmd --prefix RMS/rms-be run dev",
+    "build": "concurrently \"npm.cmd run build:frontend\" \"npm.cmd run build:backend\"",
+    "build:frontend": "npm.cmd --prefix RMS/rms-fe run build",
+    "build:backend": "npm.cmd --prefix RMS/rms-be run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
